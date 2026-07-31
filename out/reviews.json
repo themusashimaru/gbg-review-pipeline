@@ -1,0 +1,112 @@
+{
+  "1946eb406aaefd45": {
+    "review_id": "1946eb406aaefd45",
+    "clinic_id": "clinic_id_hospital",
+    "clinic_resolution": "alias_table",
+    "procedure": "Nose revision surgery",
+    "surgeon": "김민수",
+    "sentiment": "positive",
+    "price_krw": 4500000,
+    "red_flags": [],
+    "translation": "I had a nose revision surgery at ID Hospital. Dr. Kim Min-su personally handled everything from consultation to surgery, and now, 6 months later, I'm very satisfied. The price was 4.5 million won. The swelling lasted about 3 weeks.",
+    "provenance": {
+      "source": "cafe.naver.com/gangnamunni",
+      "url": "https://cafe.naver.com/gangnamunni/882301",
+      "crawled_at": "2026-07-30T02:11:00Z",
+      "model": "anthropic/claude-sonnet-5"
+    }
+  },
+  "4caad0928567ce7d": {
+    "review_id": "4caad0928567ce7d",
+    "clinic_id": "clinic_id_hospital",
+    "clinic_resolution": "alias_table",
+    "procedure": "Eye shape correction",
+    "surgeon": "박지영",
+    "sentiment": "mixed",
+    "price_krw": 2500000,
+    "red_flags": [
+      "upselling"
+    ],
+    "translation": "This is a review of eye shape correction surgery at ID Plastic Surgery. The result is okay, but the consultation manager kept recommending additional procedures, which made me a bit uncomfortable. The surgery itself was performed by Dr. Park Ji-young, and recovery was fast. 2,500,000 KRW.",
+    "provenance": {
+      "source": "cafe.naver.com/feko",
+      "url": "https://cafe.naver.com/feko/1544098",
+      "crawled_at": "2026-07-30T02:20:00Z",
+      "model": "anthropic/claude-sonnet-5"
+    }
+  },
+  "dd1a769d754b11c8": {
+    "review_id": "dd1a769d754b11c8",
+    "clinic_id": "clinic_banobagi",
+    "clinic_resolution": "alias_table",
+    "procedure": "Facial contouring surgery",
+    "surgeon": "이철준",
+    "sentiment": "mixed",
+    "price_krw": null,
+    "red_flags": [
+      "long wait times",
+      "difficulty scheduling post-surgery care appointments"
+    ],
+    "translation": "I had facial contouring surgery at Banobagi Plastic Surgery. I'm satisfied with the results, but the waiting time was too long and it was difficult to book post-surgery care appointments. Still, I acknowledge Director Lee Chul-jun's skill.",
+    "provenance": {
+      "source": "cafe.daum.net/sujeongclub",
+      "url": "https://cafe.daum.net/sujeongclub/99812",
+      "crawled_at": "2026-07-30T02:25:00Z",
+      "model": "anthropic/claude-sonnet-5"
+    }
+  },
+  "72bcdc67eae891c9": {
+    "review_id": "72bcdc67eae891c9",
+    "clinic_id": null,
+    "clinic_resolution": "agent_new_clinic",
+    "proposed_clinic": "Jenny Clinic",
+    "procedure": "Rejuran Healer injection",
+    "surgeon": null,
+    "sentiment": "positive",
+    "price_krw": 300000,
+    "red_flags": [],
+    "translation": "I went and got a Rejuran Healer treatment in Gangnam! I did it at Jenny Clinic for 300,000 won. It hurts a bit, but my skin texture definitely improved. The director (doctor) performed the procedure himself, so I felt trust in it. I got it cheaply at an event price.",
+    "provenance": {
+      "source": "blog.naver.com",
+      "url": "https://blog.naver.com/skinlover22/223887710",
+      "crawled_at": "2026-07-30T02:31:00Z",
+      "model": "anthropic/claude-sonnet-5"
+    }
+  },
+  "c989f9fed899d213": {
+    "review_id": "c989f9fed899d213",
+    "clinic_id": "clinic_banobagi",
+    "clinic_resolution": "alias_table",
+    "procedure": "Cheekbone reduction",
+    "surgeon": null,
+    "sentiment": "mixed",
+    "price_krw": 9000000,
+    "red_flags": [],
+    "translation": "I had a consultation for cheekbone reduction at Banobagi, and the quote came out to 9,000,000 KRW. It's 2,000,000 more expensive than other places. The consultation was friendly, but I can't decide. Please share reviews from those who had surgery here.",
+    "provenance": {
+      "source": "cafe.naver.com/gangnamunni",
+      "url": "https://cafe.naver.com/gangnamunni/883150",
+      "crawled_at": "2026-07-30T02:44:00Z",
+      "model": "anthropic/claude-sonnet-5"
+    }
+  },
+  "5755ec0519551137": {
+    "review_id": "5755ec0519551137",
+    "clinic_id": null,
+    "clinic_resolution": "needs_review_no_clinic_named",
+    "procedure": "Thread lifting",
+    "surgeon": null,
+    "sentiment": "mixed",
+    "price_krw": 1800000,
+    "red_flags": [
+      "inconsistent pricing"
+    ],
+    "translation": "I got thread lifting done in Gangnam, but I won't say the name of the clinic. The results were okay, but it seems like the price charged varies review by review. I paid 1,800,000 KRW.",
+    "provenance": {
+      "source": "cafe.naver.com/gangnamunni",
+      "url": "https://cafe.naver.com/gangnamunni/883477",
+      "crawled_at": "2026-07-30T03:02:00Z",
+      "model": "anthropic/claude-sonnet-5"
+    }
+  }
+}
