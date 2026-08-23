@@ -1,6 +1,6 @@
 # gbg-review-pipeline
 
-A multi-step agentic review syndication pipeline for Gangnam Beauty Guide, built as a timed assessment artifact. One command ingests raw Korean clinic reviews and publishes normalized, translated, deduplicated English records with full provenance.
+A multi-step agentic review syndication pipeline for Gangnam Beauty Guide. One command ingests raw Korean clinic reviews and publishes normalized, translated, deduplicated English records with full provenance.
 
 ## Pipeline
 
@@ -20,3 +20,9 @@ OPENROUTER_API_KEY=... node src/pipeline.mjs
 Sample data in `data/raw_reviews.json` (six Korean reviews including one cross-posted duplicate and one that names no clinic), output in `out/reviews.json`.
 
 Zero dependencies. Node 18+.
+
+## Layout and tests
+
+`src/stages.mjs` holds the deterministic stages (shingle dedupe, alias matching, idempotent publish). Because the design keeps math and bookkeeping out of the agent steps, all of it is unit-testable: `npm test` runs the node:test suite, and CI runs it on every push and PR. `src/pipeline.mjs` holds the agent calls, schema validation, and orchestration.
+
+Origin: this started as a timed take-home assessment and has since been extended (extracted stages, test suite, CI).
