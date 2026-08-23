@@ -18,8 +18,9 @@
  * Run: OPENROUTER_API_KEY=... node src/pipeline.mjs
  */
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { dedupe, aliasMatch, publish } from "./stages.mjs";
 
 const MODEL = "anthropic/claude-sonnet-5";
 const API_KEY = process.env.OPENROUTER_API_KEY;
@@ -36,35 +37,6 @@ const CLINICS = [
   { id: "clinic_id_hospital", name: "ID Hospital", aliases: ["아이디병원", "ID성형외과", "아이디성형외과", "id hospital"] },
   { id: "clinic_banobagi", name: "Banobagi Plastic Surgery", aliases: ["바노바기", "바노바기 성형외과", "banobagi"] },
 ];
-
-// ---------------------------------------------------------------------------
-// Stage 2: dedupe in the source language. Cross-posted reviews (same review
-// on a cafe and a blog) are near-identical in Korean; after translation two
-// LLM calls will phrase them differently and the signal is gone.
-function shingles(text, size = 8) {
-  const clean = text.replace(/\s+/g, "");
-  const set = new Set();
-  for (let i = 0; i <= clean.length - size; i++) set.add(clean.slice(i, i + size));
-  return set;
-}
-
-function jaccard(a, b) {
-  let intersection = 0;
-  for (const s of a) if (b.has(s)) intersection++;
-  return intersection / (a.size + b.size - intersection);
-}
-
-function dedupe(reviews, threshold = 0.6) {
-  const kept = [];
-  const dropped = [];
-  for (const review of reviews) {
-    const sig = shingles(review.text);
-    const dupOf = kept.find((k) => jaccard(sig, shingles(k.text)) >= threshold);
-    if (dupOf) dropped.push({ url: review.url, duplicate_of: dupOf.url });
-    else kept.push(review);
-  }
-  return { kept, dropped };
-}
 
 // ---------------------------------------------------------------------------
 // LLM call with schema validation and one retry. An agent step that can't
@@ -138,14 +110,6 @@ function validateExtraction(x) {
 // the agent is only consulted for names the registry can't resolve, and it
 // must either pick an existing clinic id or explicitly propose a new entry.
 // It cannot invent ids: output is checked against the registry.
-function aliasMatch(name) {
-  const needle = name.toLowerCase().replace(/\s+/g, "");
-  for (const clinic of CLINICS) {
-    if (clinic.aliases.some((a) => needle.includes(a.toLowerCase().replace(/\s+/g, "")))) return clinic.id;
-  }
-  return null;
-}
-
 const NORMALIZE_SYSTEM = `You resolve Korean clinic name mentions to a canonical registry.
 Given a mention and the registry, return ONLY JSON:
 {"match": "<registry id>" } if the mention refers to a registered clinic (romanization, abbreviation, or partial name),
@@ -153,7 +117,7 @@ or {"match": null, "proposed_name": "English name for a NEW registry entry"} if 
 Never guess between two plausible clinics: if ambiguous, return {"match": null, "proposed_name": "..."}.`;
 
 async function normalizeClinic(mention) {
-  const direct = aliasMatch(mention);
+  const direct = aliasMatch(mention, CLINICS);
   if (direct) return { clinic_id: direct, method: "alias_table" };
   const result = await agentJson(
     NORMALIZE_SYSTEM,
@@ -166,22 +130,6 @@ async function normalizeClinic(mention) {
   );
   if (result.match) return { clinic_id: result.match, method: "agent" };
   return { clinic_id: null, proposed_name: result.proposed_name, method: "agent_new_clinic" };
-}
-
-// ---------------------------------------------------------------------------
-// Stage 5: idempotent publish. The key is a hash of source URL + raw text, so
-// re-running the pipeline (or re-crawling the same page) updates in place
-// instead of duplicating. Trust badges are NOT assigned here: verification is
-// approval-gated and out of scope for the autonomous path on purpose.
-function publish(records, outPath) {
-  const existing = existsSync(outPath) ? JSON.parse(readFileSync(outPath, "utf8")) : {};
-  let inserted = 0, unchanged = 0;
-  for (const record of records) {
-    if (existing[record.review_id]) unchanged++;
-    else { existing[record.review_id] = record; inserted++; }
-  }
-  writeFileSync(outPath, JSON.stringify(existing, null, 2));
-  return { inserted, unchanged, total: Object.keys(existing).length };
 }
 
 // ---------------------------------------------------------------------------
